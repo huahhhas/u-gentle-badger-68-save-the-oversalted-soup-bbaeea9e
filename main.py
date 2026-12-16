@@ -12,6 +12,9 @@ Why it works: removing broth and adding unsalted bulk dilutes salt per spoonful;
 
 
 def main() -> None:
+    # Gate guard: the plan must stay within 120 words and 780 characters.
+    assert len(ENTRY.split()) <= 120, len(ENTRY.split())
+    assert len(ENTRY) + 1 <= 780, len(ENTRY)
     out = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("ENTRY_OUT", "/output/entry.txt")
     parent = os.path.dirname(out)
     if parent:
